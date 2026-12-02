@@ -135,13 +135,13 @@ document.getElementById("leadForm").addEventListener("submit", function (e) {
     // Form submission with Ajax if valid
     if (isValid) {
         const formData = new FormData(this);
-        fetch('URL', {
+        fetch('https://formspree.io/f/YOUR_FORM_ID', {
             method: 'POST',
-            body: formData
+            body: formData,
+            headers: { 'Accept': 'application/json' }
         })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
+        .then(response => {
+            if (response.ok) {
                 window.location.href = 'thank-you.html';
             } else {
                 alert('Submission failed. Please try again!');
@@ -151,5 +151,5 @@ document.getElementById("leadForm").addEventListener("submit", function (e) {
             console.error('Error:', error);
             alert('An error occurred. Please try again!');
         });
-    }
+}
 });
